@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   DRAMSVE DESIGN SYSTEM — LIGHT THEME
+   -------------------------------------------------------------------------
+   Palette is derived directly from the logo artwork:
+     Purple  #75408F  — dominant letterforms  → brand identity
+     Green   #679E00  — the "S" / "V"         → action & growth
+     Orange  #FDAD46  — the arc above the "V" → spark / highlight
+
+   Contrast rules used throughout (WCAG 2.1, measured against #FFFFFF):
+     Every token used for text OR as a fill behind white text sits at >= 4.5:1,
+     so each one is safe in both directions.
+       --primary        #75408F   7.28:1
+       --primary-light  #9256AF   5.03:1
+       --primary-dark   #5A2F70  10.10:1
+       --accent         #4F7A00   5.10:1   (deepened logo green)
+       --accent-dark    #3E6000   7.15:1
+       --gold           #A85F00   4.88:1   (deepened logo amber)
+     --orange (#FDAD46, 1.87:1) is DECORATIVE ONLY — never text on white and
+     never a fill behind white text. It is used as a highlight on dark purple
+     bands (3.90:1 against --primary) and for glows, dots and accents.
+   ========================================================================= */
+
+:root {
+  /* --- Brand: purple = identity (bands, buttons, icon tiles, headings) --- */
+  --primary: #75408F;
+  --primary-light: #9256AF;
+  --primary-dark: #5A2F70;
+  --primary-soft: #F3ECF7;
+
+  /* --- Brand: green = action (links, CTAs, eyebrows, active states) --- */
+  --accent: #4F7A00;
+  --accent-dark: #3E6000;
+  --accent-light: #679E00;
+  /* true logo green — large/bold or fills only */
+  --accent-soft: #EEF4E2;
+
+  /* --- Brand: amber / orange = highlight --- */
+  --gold: #A85F00;
+  --orange: #FDAD46;
+  --orange-soft: #FFF4E3;
+
+  /* --- Surfaces --- */
+  --bg: #FFFFFF;
+  --bg-alt: #F7F5F9;
+  /* faint purple-tinted off-white for alternating sections */
+  --bg-card: #FFFFFF;
+
+  /* --- Typography --- */
+  --text: #1A1420;
+  /* near-black with a hint of purple — softer than pure #000 */
+  --text-secondary: #5F5668;
+  /* 6.96:1 — safe for body copy */
+
+  /* --- Lines --- */
+  --border: #E7E1EC;
+  --border-strong: #D5CADF;
+
+  /* --- Elevation: soft and brand-tinted, never flat black --- */
+  --shadow: 0 1px 3px rgba(26, 20, 32, 0.05);
+  --shadow-card: 0 1px 2px rgba(26, 20, 32, 0.04), 0 8px 24px rgba(117, 64, 143, 0.07);
+  --shadow-lg: 0 4px 12px rgba(26, 20, 32, 0.05), 0 18px 40px rgba(117, 64, 143, 0.12);
+
+  /* --- Glass / nav --- */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(117, 64, 143, 0.10);
+  --nav-bg: rgba(255, 255, 255, 0.88);
+}
+
+/* Theme class kept for compatibility with ThemeContext. Variables live on
+   :root so they are available on first paint (no flash of unstyled colour). */
+.theme-luxury {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* ===== BASE LAYER =====
+   These go inside @layer base so Tailwind utilities
+   can properly override them via cascade layers. */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg);
+  }
+
+  body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+
+  /* Respect reduced-motion for the decorative hero animations */
+  @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .hero-orbit {
+      animation: none !important;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-alt);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-light);
+  }
+}
+
+/* ===== COMPONENTS LAYER =====
+   Custom component classes inside @layer components
+   so Tailwind utilities can override them. */
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* Signature brand gradient — green into purple, both logo colours. */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--accent), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-gold {
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .container-custom {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-padding {
+      padding-top: 7rem;
+      padding-bottom: 7rem;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+      padding-left: 4rem;
+      padding-right: 4rem;
+    }
+  }
+
+  .page-hero {
+    padding-top: 140px;
+    padding-bottom: 60px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .page-hero {
+      padding-top: 160px;
+      padding-bottom: 80px;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .page-hero {
+      padding-top: 180px;
+      padding-bottom: 80px;
+      padding-left: 4rem;
+      padding-right: 4rem;
+    }
+  }
+}
+
+/* ===== KEYFRAMES ===== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(117, 64, 143, 0.25);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(117, 64, 143, 0.45);
+  }
+}
