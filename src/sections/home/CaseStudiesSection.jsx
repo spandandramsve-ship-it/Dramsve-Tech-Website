@@ -111,23 +111,6 @@ export default function CaseStudiesSection() {
                                 {project.tagline}
                             </p>
 
-                            {/* Tech pills */}
-                            <div className="flex flex-wrap gap-1.5 mb-5">
-                                {project.tech.slice(0, 4).map((t) => (
-                                    <span
-                                        key={t}
-                                        className="text-[11px] px-2.5 py-1 rounded-full font-medium"
-                                        style={{
-                                            backgroundColor: 'var(--bg-alt)',
-                                            color: 'var(--text-secondary)',
-                                            border: '1px solid var(--border)',
-                                        }}
-                                    >
-                                        {t}
-                                    </span>
-                                ))}
-                            </div>
-
                             <span
                                 className="inline-flex items-center gap-2 text-sm font-semibold transition-all duration-300 group-hover:gap-3"
                                 style={{ color: 'var(--primary)' }}

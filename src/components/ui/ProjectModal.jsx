@@ -135,7 +135,7 @@ export default function ProjectModal({ project, onClose }) {
 
                             {/* Highlights */}
                             {project.results?.length > 0 && (
-                                <div className="mb-7">
+                                <div className="mb-8">
                                     <h4
                                         className="text-xs font-bold uppercase tracking-[0.18em] mb-3"
                                         style={{ color: 'var(--text)' }}
@@ -159,33 +159,6 @@ export default function ProjectModal({ project, onClose }) {
                                                 />
                                                 {r}
                                             </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Tech */}
-                            {project.tech?.length > 0 && (
-                                <div className="mb-8">
-                                    <h4
-                                        className="text-xs font-bold uppercase tracking-[0.18em] mb-3"
-                                        style={{ color: 'var(--text)' }}
-                                    >
-                                        Built With
-                                    </h4>
-                                    <div className="flex flex-wrap gap-2">
-                                        {project.tech.map((t) => (
-                                            <span
-                                                key={t}
-                                                className="text-xs font-medium px-3 py-1.5 rounded-full"
-                                                style={{
-                                                    backgroundColor: 'var(--accent-soft)',
-                                                    border: '1px solid rgba(103,158,0,0.22)',
-                                                    color: 'var(--accent)',
-                                                }}
-                                            >
-                                                {t}
-                                            </span>
                                         ))}
                                     </div>
                                 </div>

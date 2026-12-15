@@ -88,11 +88,6 @@ function FeaturedProject({ project, isLuxury }) {
                                         >{r}</motion.div>
                                     ))}
                                 </div>
-                                <div className="flex flex-wrap gap-2">
-                                    {project.tech.map((t) => (
-                                        <span key={t} className="text-xs px-3 py-1 rounded-full font-medium" style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border)', color: 'var(--text-secondary)' }}>{t}</span>
-                                    ))}
-                                </div>
                             </div>
                         </div>
                     </a>
@@ -176,11 +171,6 @@ function ShowcaseRow({ project, index, isLuxury }) {
                                     className="text-xs font-medium py-2 px-3 rounded-lg"
                                     style={{ backgroundColor: 'var(--bg-alt)', color: 'var(--text)', border: '1px solid var(--border)' }}
                                 >{r}</motion.span>
-                            ))}
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                            {project.tech.map((t) => (
-                                <span key={t} className="text-xs px-3 py-1 rounded-full font-medium" style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border)', color: 'var(--text-secondary)' }}>{t}</span>
                             ))}
                         </div>
                     </div>
