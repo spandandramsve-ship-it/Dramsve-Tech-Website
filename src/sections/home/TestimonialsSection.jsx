@@ -7,17 +7,17 @@ import Avatar from '../../components/ui/Avatar';
 const testimonials = [
     {
         text: 'DRAMSVE delivered our entire LMS platform in record time. The quality of code and attention to scalability was impressive. They feel like an extension of our own team.',
-        name: 'Prathmesh Sanap',
+        name: 'Rahul Pawar',
         role: 'CTO, EduVerse',
     },
     {
         text: 'From concept to launch, DRAMSVE understood our retail challenges and built a SaaS solution that our 50+ stores rely on daily. Truly enterprise-grade work.',
-        name: 'Khushal Nikam',
+        name: 'Roshan Dhikle',
         role: 'Founder, RetailFlow',
     },
     {
         text: 'Their expertise in healthcare compliance and modern tech stack gave us confidence from day one. The unified dashboard they built has saved us hundreds of hours.',
-        name: 'Aryan Sonawane',
+        name: 'Aniket Sonawane',
         role: 'Director, HealthSync',
     },
     {

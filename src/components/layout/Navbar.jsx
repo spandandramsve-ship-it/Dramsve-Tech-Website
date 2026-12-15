@@ -37,7 +37,7 @@ export default function Navbar() {
                 initial={{ y: -100 }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+                className="fixed top-0 left-0 right-0 w-full max-w-full z-50 transition-all duration-300"
                 style={{
                     backgroundColor: 'var(--nav-bg)',
                     backdropFilter: 'blur(20px)',
@@ -46,13 +46,13 @@ export default function Navbar() {
                     boxShadow: isScrolled ? 'var(--shadow-lg)' : 'var(--shadow)',
                 }}
             >
-                <div className="container-custom flex items-center justify-between h-20 px-4 lg:px-8">
-                    {/* Logo */}
-                    <Link to="/" className="flex items-center z-10">
+                <div className="container-custom flex items-center justify-between gap-3 h-20 px-4 lg:px-8 max-w-full">
+                    {/* Logo — allowed to shrink so it can never crowd out the menu button */}
+                    <Link to="/" className="flex items-center z-10 min-w-0 shrink">
                         <img
                             src="/images/dramsve-logo.png"
                             alt="DRAMSVE Software Solutions"
-                            className="h-11 w-auto"
+                            className="h-9 sm:h-11 w-auto max-w-full object-contain"
                         />
                     </Link>
 
@@ -65,7 +65,7 @@ export default function Navbar() {
                                 className="relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 hover:bg-[var(--bg-alt)]"
                                 style={{
                                     color: location.pathname === link.path
-                                        ? 'var(--accent)'
+                                        ? 'var(--primary)'
                                         : 'var(--text-secondary)',
                                 }}
                             >
@@ -74,7 +74,7 @@ export default function Navbar() {
                                     <motion.div
                                         layoutId="activeNav"
                                         className="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-0.5 rounded-full"
-                                        style={{ backgroundColor: 'var(--accent)' }}
+                                        style={{ backgroundColor: 'var(--primary)' }}
                                         transition={{ duration: 0.3 }}
                                     />
                                 )}
@@ -83,34 +83,39 @@ export default function Navbar() {
                     </div>
 
                     {/* Right Actions */}
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 shrink-0">
 
                         {/* CTA Button - Desktop */}
                         <Link
                             to="/contact"
-                            className="hidden lg:inline-flex items-center px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-all duration-300"
+                            className="hidden lg:inline-flex items-center px-6 py-2.5 rounded-full text-sm font-semibold text-white transition-all duration-300"
                             style={{
-                                background: 'linear-gradient(135deg, var(--accent), var(--accent-dark))',
+                                background: 'linear-gradient(135deg, var(--primary), var(--primary-dark))',
+                                boxShadow: '0 6px 18px rgba(117,64,143,0.26)',
                             }}
                         >
                             Get Started
                         </Link>
 
-                        {/* Mobile Menu Toggle */}
+                        {/* Mobile Menu Toggle — brand-filled so it is unmistakable
+                            against the near-white navbar */}
                         <motion.button
-                            whileTap={{ scale: 0.9 }}
+                            whileTap={{ scale: 0.92 }}
                             onClick={() => setIsMobileOpen(!isMobileOpen)}
-                            className="lg:hidden p-2.5 rounded-xl cursor-pointer"
+                            aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
+                            aria-expanded={isMobileOpen}
+                            className="lg:hidden shrink-0 flex items-center justify-center w-11 h-11 rounded-xl cursor-pointer"
                             style={{
-                                backgroundColor: 'var(--bg-alt)',
-                                color: 'var(--text)',
-                                border: '1px solid var(--border)',
+                                background:
+                                    'linear-gradient(135deg, var(--primary), var(--primary-dark))',
+                                color: '#ffffff',
+                                boxShadow: '0 4px 14px rgba(117,64,143,0.30)',
                             }}
                         >
                             {isMobileOpen ? (
-                                <HiXMark className="text-xl" />
+                                <HiXMark className="text-2xl" />
                             ) : (
-                                <HiOutlineBars3 className="text-xl" />
+                                <HiOutlineBars3 className="text-2xl" />
                             )}
                         </motion.button>
                     </div>
@@ -142,7 +147,7 @@ export default function Navbar() {
                                         className="block w-full px-6 py-4 text-lg font-medium rounded-xl text-center transition-all duration-300"
                                         style={{
                                             color: location.pathname === link.path
-                                                ? 'var(--accent)'
+                                                ? 'var(--primary)'
                                                 : 'var(--text)',
                                             backgroundColor: location.pathname === link.path
                                                 ? 'var(--bg-alt)'
@@ -161,9 +166,10 @@ export default function Navbar() {
                             >
                                 <Link
                                     to="/contact"
-                                    className="block w-full px-6 py-4 text-center text-lg font-semibold text-white rounded-xl transition-all duration-300"
+                                    className="block w-full px-6 py-4 text-center text-lg font-semibold text-white rounded-full transition-all duration-300"
                                     style={{
-                                        background: 'linear-gradient(135deg, var(--accent), var(--accent-dark))',
+                                        background: 'linear-gradient(135deg, var(--primary), var(--primary-dark))',
+                                        boxShadow: '0 8px 22px rgba(117,64,143,0.28)',
                                     }}
                                 >
                                     Get Started

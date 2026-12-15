@@ -33,15 +33,23 @@ export default function AboutSnapshot() {
     return (
         <SectionWrapper id="about-snapshot">
             <div className="relative">
-                {/* Decorative background elements */}
+                {/* Decorative background elements.
+                    These sit in a clipped layer: at -right-20 / -left-20 they used to
+                    stick 80px past the container, which widened the document on phones
+                    and pushed the fixed navbar's menu button off-screen. */}
                 <div
-                    className="absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl opacity-10"
-                    style={{ background: 'var(--primary)' }}
-                />
-                <div
-                    className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full blur-3xl opacity-10"
-                    style={{ background: 'var(--accent)' }}
-                />
+                    className="absolute inset-0 overflow-hidden pointer-events-none"
+                    aria-hidden="true"
+                >
+                    <div
+                        className="absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl opacity-10"
+                        style={{ background: 'var(--primary)' }}
+                    />
+                    <div
+                        className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full blur-3xl opacity-10"
+                        style={{ background: 'var(--accent)' }}
+                    />
+                </div>
 
                 {/* Section Header */}
                 <SectionHeading

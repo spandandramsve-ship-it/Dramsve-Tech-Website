@@ -85,12 +85,19 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--bg);
+    /* `clip` (not `hidden`) stops a stray decorative element from widening the
+       document on phones without turning the root into a scroll container —
+       which is what sideways-scrolls the fixed navbar out of reach. */
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     font-family: 'Poppins', system-ui, sans-serif;
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100%;
     min-height: 100vh;
     background-color: var(--bg);
     color: var(--text);
