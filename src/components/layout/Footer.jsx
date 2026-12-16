@@ -7,9 +7,7 @@ import {
 } from 'react-icons/hi2';
 import {
     FaLinkedinIn,
-    FaTwitter,
     FaInstagram,
-    FaGithub,
 } from 'react-icons/fa';
 
 // Temporarily hidden entries are commented out rather than deleted — restore
@@ -38,10 +36,8 @@ const footerLinks = {
 };
 
 const socials = [
-    { icon: FaLinkedinIn, href: '#', label: 'LinkedIn' },
-    { icon: FaTwitter, href: '#', label: 'Twitter' },
+    { icon: FaLinkedinIn, href: 'https://www.linkedin.com/company/dramsve-software-solutions', label: 'LinkedIn' },
     { icon: FaInstagram, href: 'https://www.instagram.com/dramsve_software?igsh=MXBvYzJnNWFkcmF0dw==', label: 'Instagram' },
-    { icon: FaGithub, href: '#', label: 'GitHub' },
 ];
 
 export default function Footer() {
@@ -60,9 +56,9 @@ export default function Footer() {
                     <div className="lg:col-span-2">
                         <Link to="/" className="inline-block mb-6">
                             <img
-                                src="/images/dramsve-logo.png"
+                                src="/images/dramsve-logo-trim.png"
                                 alt="DRAMSVE Software Solutions"
-                                className="h-12 w-auto"
+                                className="h-12 sm:h-14 w-auto max-w-full object-contain"
                             />
                         </Link>
                         <p
@@ -96,7 +92,7 @@ export default function Footer() {
                                 style={{ color: 'var(--text-secondary)' }}
                             >
                                 <HiOutlineMapPin style={{ color: 'var(--accent)' }} />
-                                <span>India</span>
+                                <span>Nashik, Maharashtra, India</span>
                             </div>
                         </div>
                     </div>

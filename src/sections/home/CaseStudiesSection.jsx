@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import SectionWrapper from '../../components/ui/SectionWrapper';
 import SectionHeading from '../../components/ui/SectionHeading';
 import ProjectModal from '../../components/ui/ProjectModal';
+import OutlineIcon from '../../components/ui/OutlineIcon';
+import { toneFor } from '../../components/ui/iconTone';
 import portfolioProjects, { getProjectIcon } from '../../data/portfolioProjects';
 import { HiArrowRight } from 'react-icons/hi2';
 
@@ -12,11 +14,9 @@ export default function CaseStudiesSection() {
     return (
         <SectionWrapper id="case-studies">
             <SectionHeading
-                eyebrow="Our Work"
-                tone="purple"
                 title={
                     <>
-                        Client <span style={{ color: 'var(--primary)' }}>Projects</span>
+                        Our <span style={{ color: 'var(--primary)' }}>Projects</span>
                     </>
                 }
                 description="Transforming the landscapes of Education, Media, and Enterprise."
@@ -80,12 +80,9 @@ export default function CaseStudiesSection() {
                         {/* Body */}
                         <div className="p-6 md:p-7">
                             <div className="flex items-center gap-2.5 mb-3.5">
-                                <div
-                                    className="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0"
-                                    style={{ background: project.gradient, color: '#ffffff' }}
-                                >
+                                <OutlineIcon tone={toneFor(i)} size="1.9rem">
                                     {getProjectIcon(project.iconName)}
-                                </div>
+                                </OutlineIcon>
                                 <span
                                     className="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full"
                                     style={{

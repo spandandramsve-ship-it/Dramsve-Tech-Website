@@ -1,14 +1,10 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { HiArrowRight, HiRocketLaunch, HiUsers } from 'react-icons/hi2';
-import { FaAward } from 'react-icons/fa';
-import HeroIllustration from './HeroIllustration';
+import { HiArrowRight } from 'react-icons/hi2';
+// Replaced by the laptop illustration asset below. The old CSS/SVG build of the
+// orbiting cards is still in ./HeroIllustration.jsx if it is ever needed again.
+// import HeroIllustration from './HeroIllustration';
 
-const stats = [
-    { value: '100+', label: 'Happy Clients', Icon: HiUsers, color: 'var(--primary)' },
-    { value: '50+', label: 'Projects Delivered', Icon: HiRocketLaunch, color: 'var(--accent-light)' },
-    { value: '99%', label: 'Client Satisfaction', Icon: FaAward, color: 'var(--orange)' },
-];
 
 const fadeUp = {
     hidden: { opacity: 0, y: 24 },
@@ -22,7 +18,7 @@ const fadeUp = {
 export default function HeroSection() {
     return (
         <section
-            className="relative overflow-hidden lg:min-h-screen lg:flex lg:items-center"
+            className="relative overflow-hidden lg:min-h-[100svh] lg:flex lg:items-center"
             style={{ backgroundColor: 'var(--bg)' }}
         >
             {/* ===== Background decoration ===== */}
@@ -98,12 +94,12 @@ export default function HeroSection() {
             </svg>
 
             {/* ===== Content ===== */}
-            <div className="container-custom relative z-10 w-full px-4 lg:px-8 pt-28 md:pt-32 lg:pt-32 pb-16 md:pb-20">
+            <div className="container-custom relative z-10 w-full px-4 lg:px-8 pt-28 md:pt-32 lg:pt-[104px] pb-16 md:pb-20 lg:pb-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
                     {/* ---------- Left: copy ---------- */}
                     <div className="text-center lg:text-left">
                         {/* Eyebrow pill */}
-                        <motion.div
+                        {/* <motion.div
                             variants={fadeUp}
                             initial="hidden"
                             animate="show"
@@ -123,7 +119,7 @@ export default function HeroSection() {
                             <span style={{ color: 'var(--text)' }}>Build</span>
                             <span style={{ color: 'var(--accent-light)' }}>·</span>
                             <span style={{ color: 'var(--accent)' }}>Grow</span>
-                        </motion.div>
+                        </motion.div> */}
 
                         {/* Headline */}
                         <motion.h1
@@ -131,7 +127,7 @@ export default function HeroSection() {
                             initial="hidden"
                             animate="show"
                             custom={1}
-                            className="font-bold leading-[1.08] tracking-tight mb-6 text-4xl sm:text-5xl lg:text-[3.6rem] xl:text-6xl"
+                            className="font-bold leading-[1.08] tracking-tight mb-6 lg:mb-[2.6vh] text-4xl sm:text-5xl lg:text-[min(4.3vw,7.2vh,3.45rem)]"
                             style={{ color: 'var(--text)' }}
                         >
                             Where Vision Meets
@@ -139,7 +135,7 @@ export default function HeroSection() {
                             <span style={{ color: 'var(--primary)' }}>Engineering</span>
                             <br />
                             <span
-                                className="font-semibold text-3xl sm:text-4xl lg:text-[2.6rem] xl:text-5xl"
+                                className="font-semibold text-3xl sm:text-4xl lg:text-[min(3.2vw,5.4vh,2.55rem)]"
                                 style={{ color: 'var(--text-secondary)' }}
                             >
                                 Crafted Digital Products
@@ -152,7 +148,7 @@ export default function HeroSection() {
                             initial="hidden"
                             animate="show"
                             custom={2}
-                            className="flex items-center gap-1.5 mb-7 justify-center lg:justify-start"
+                            className="flex items-center gap-1.5 mb-7 lg:mb-[3vh] justify-center lg:justify-start"
                         >
                             <span
                                 className="h-[5px] w-[62px] rounded-full"
@@ -174,7 +170,7 @@ export default function HeroSection() {
                             initial="hidden"
                             animate="show"
                             custom={3}
-                            className="text-base md:text-lg leading-relaxed mb-9 max-w-xl mx-auto lg:mx-0"
+                            className="text-base md:text-lg lg:text-[min(1.2vw,2.3vh,1.2rem)] leading-relaxed mb-9 lg:mb-[4vh] max-w-xl mx-auto lg:mx-0"
                             style={{ color: 'var(--text-secondary)' }}
                         >
                             Dramsve ‘s product ecosystem ranges from scalable SaaS platforms to
@@ -188,7 +184,7 @@ export default function HeroSection() {
                             initial="hidden"
                             animate="show"
                             custom={4}
-                            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 justify-center lg:justify-start mb-12"
+                            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 justify-center lg:justify-start"
                         >
                             <Link to="/services" className="inline-block">
                                 <motion.span
@@ -220,54 +216,51 @@ export default function HeroSection() {
                                 </motion.span>
                             </Link>
                         </motion.div>
-
-                        {/* Stats strip */}
-                        <motion.div
-                            variants={fadeUp}
-                            initial="hidden"
-                            animate="show"
-                            custom={5}
-                            className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 max-w-xl mx-auto lg:mx-0"
-                        >
-                            {stats.map((stat, i) => {
-                                const { value, label, color } = stat;
-                                const Icon = stat.Icon;
-                                return (
-                                <div
-                                    key={label}
-                                    className={`flex items-center gap-3 justify-center lg:justify-start ${i > 0 ? 'sm:border-l sm:pl-5' : ''
-                                        }`}
-                                    style={i > 0 ? { borderColor: 'var(--border)' } : undefined}
-                                >
-                                    <Icon className="text-2xl md:text-3xl shrink-0" style={{ color }} />
-                                    <div className="text-left">
-                                        <div
-                                            className="text-xl md:text-2xl font-bold leading-tight"
-                                            style={{ color: 'var(--text)' }}
-                                        >
-                                            {value}
-                                        </div>
-                                        <div
-                                            className="text-xs md:text-sm"
-                                            style={{ color: 'var(--text-secondary)' }}
-                                        >
-                                            {label}
-                                        </div>
-                                    </div>
-                                </div>
-                                );
-                            })}
-                        </motion.div>
                     </div>
 
-                    {/* ---------- Right: orbiting service illustration ---------- */}
+                    {/* ---------- Right: laptop illustration ---------- */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.92 }}
+                        initial={{ opacity: 0, scale: 0.94 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.8, delay: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
-                        className="px-2 sm:px-8 lg:px-0"
+                        transition={{ duration: 0.9, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+                        className="relative w-full px-2 sm:px-6 lg:px-0"
                     >
-                        <HeroIllustration />
+                        {/* Ambient purple glow, breathing softly behind the artwork so it
+                            sits in the page rather than on top of it. */}
+                        <motion.div
+                            aria-hidden="true"
+                            className="absolute inset-[6%] rounded-full pointer-events-none"
+                            style={{
+                                background:
+                                    'radial-gradient(ellipse at 50% 52%, rgba(146,86,175,0.26), rgba(146,86,175,0.09) 46%, rgba(146,86,175,0) 72%)',
+                                filter: 'blur(14px)',
+                            }}
+                            animate={{ opacity: [0.65, 1, 0.65], scale: [0.96, 1.05, 0.96] }}
+                            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+                        />
+
+                        {/* The artwork itself — never stretched: intrinsic ratio is locked
+                            and object-contain guarantees it letterboxes rather than distorts. */}
+                        <motion.div
+                            className="relative"
+                            animate={{ y: [0, -12, 0] }}
+                            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+                        >
+                            <picture>
+                                <source srcSet="/images/hero-laptop-new.webp" type="image/webp" />
+                                <img
+                                    src="/images/hero-laptop-new.png"
+                                    alt="Laptop showing code, surrounded by Web Development, Cloud Solutions, AI Solutions and App Development service cards"
+                                    width={1446}
+                                    height={925}
+                                    fetchPriority="high"
+                                    decoding="async"
+                                    draggable={false}
+                                    className="block w-full h-auto max-w-[720px] lg:max-h-[calc(100svh-150px)] mx-auto select-none object-contain"
+                                    style={{ aspectRatio: '1446 / 925' }}
+                                />
+                            </picture>
+                        </motion.div>
                     </motion.div>
                 </div>
             </div>

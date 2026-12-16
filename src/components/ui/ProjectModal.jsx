@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiXMark, HiArrowTopRightOnSquare, HiCheckCircle } from 'react-icons/hi2';
 import { getProjectIcon } from '../../data/portfolioProjects';
+import OutlineIcon from './OutlineIcon';
 
 export default function ProjectModal({ project, onClose }) {
     const panelRef = useRef(null);
@@ -94,12 +95,9 @@ export default function ProjectModal({ project, onClose }) {
                         <div className="p-6 md:p-9">
                             {/* Title row */}
                             <div className="flex items-center gap-3 mb-4 flex-wrap">
-                                <div
-                                    className="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0"
-                                    style={{ background: project.gradient, color: '#ffffff' }}
-                                >
+                                <OutlineIcon tone="purple" size="2.2rem">
                                     {getProjectIcon(project.iconName)}
-                                </div>
+                                </OutlineIcon>
                                 <span
                                     className="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full"
                                     style={{

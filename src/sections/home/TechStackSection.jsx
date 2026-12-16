@@ -6,8 +6,8 @@ export default function TechStackSection() {
     return (
         <SectionWrapper id="tech-stack">
             <SectionHeading
-                eyebrow="Our Technology Stack"
-                tone="orange"
+                // eyebrow="Our Technology Stack"
+                // tone="orange"
                 title={
                     <>
                         Next-gen Tools.{' '}

@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import Button from '../components/ui/Button';
 import SectionHeading from '../components/ui/SectionHeading';
+import OutlineIcon from '../components/ui/OutlineIcon';
+import { toneFor } from '../components/ui/iconTone';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -129,15 +131,10 @@ function ServiceSection({ service, index, isLuxury }) {
                     >
                         {/* Service number + icon */}
                         <div className="flex items-center gap-4 mb-6">
-                            <motion.div
-                                whileHover={{ rotate: 10, scale: 1.1 }}
-                                className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl"
-                                style={{
-                                    background: service.gradient,
-                                    color: '#ffffff',
-                                }}
-                            >
-                                {service.icon}
+                            <motion.div whileHover={{ rotate: 8, scale: 1.1 }}>
+                                <OutlineIcon tone={toneFor(index)} size="3.25rem">
+                                    {service.icon}
+                                </OutlineIcon>
                             </motion.div>
                             <span
                                 className="text-6xl font-black opacity-10"
@@ -318,7 +315,6 @@ export default function Services() {
                 <div className="container-custom px-4 lg:px-8 text-center relative z-10">
                     <SectionHeading
                         as="h1"
-                        eyebrow="Our Services"
                         title={
                             <>
                                 Solutions That{' '}
@@ -418,13 +414,12 @@ export default function Services() {
                                 <motion.div
                                     whileHover={{ scale: 1.15, rotate: 5 }}
                                     transition={{ type: 'spring', stiffness: 300 }}
-                                    className="w-14 h-14 rounded-2xl flex items-center justify-center text-xl mx-auto mb-4 relative z-10"
-                                    style={{
-                                        background: 'linear-gradient(135deg, var(--primary), var(--accent))',
-                                        color: '#ffffff',
-                                    }}
+                                    className="w-14 h-14 flex items-center justify-center mx-auto mb-4 relative z-10 rounded-full"
+                                    style={{ backgroundColor: 'var(--bg)' }}
                                 >
-                                    {step.icon}
+                                    <OutlineIcon tone={toneFor(i)} size="2.5rem">
+                                        {step.icon}
+                                    </OutlineIcon>
                                 </motion.div>
                                 <h4
                                     className="text-sm font-semibold mb-1"

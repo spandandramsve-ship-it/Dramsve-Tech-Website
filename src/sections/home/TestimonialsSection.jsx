@@ -7,48 +7,39 @@ import Avatar from '../../components/ui/Avatar';
 const testimonials = [
     {
         text: 'DRAMSVE delivered our entire LMS platform in record time. The quality of code and attention to scalability was impressive. They feel like an extension of our own team.',
-        name: 'Rahul Pawar',
-        role: 'CTO, EduVerse',
+        name: 'Aryan Sonawane',
     },
     {
         text: 'From concept to launch, DRAMSVE understood our retail challenges and built a SaaS solution that our 50+ stores rely on daily. Truly enterprise-grade work.',
-        name: 'Roshan Dhikle',
-        role: 'Founder, RetailFlow',
+        name: 'Prathmesh Sanap',
     },
     {
         text: 'Their expertise in healthcare compliance and modern tech stack gave us confidence from day one. The unified dashboard they built has saved us hundreds of hours.',
-        name: 'Aniket Sonawane',
-        role: 'Director, HealthSync',
+        name: 'Sheetal Hadake',
     },
     {
         text: 'The internship program at DRAMSVE was transformative. I went from basic coding to building production-ready features in just 3 months.',
-        name: 'Sneha Reddy',
-        role: 'Product Manager, TechStartup',
+        name: 'Rupesh Rondhale',
     },
     {
         text: 'DRAMSVE\'s team built us a seamless examination platform that handles thousands of concurrent users. Their technical expertise is outstanding.',
-        name: 'Meera Joshi',
-        role: 'CEO, MyTestCart',
+        name: 'Tushar Padaya',
     },
     {
         text: 'Working with DRAMSVE on our digital marketing website was a fantastic experience. They delivered a performant, modern site that converts visitors into clients.',
-        name: 'Arjun Mehta',
-        role: 'Founder, Aimers Media',
+        name: 'Aryan Sonawane',
     },
     {
         text: 'The cloud infrastructure DRAMSVE set up for us reduced our deployment time by 70% and eliminated downtime. Their DevOps practice is world-class.',
-        name: 'Vikram Singh',
-        role: 'CTO, AgriConnect',
+        name: 'Prathmesh Sanap',
     },
     {
         text: 'DRAMSVE built our academy website with an intuitive design that parents and students love. The online admission system has streamlined our entire enrollment process.',
-        name: 'Anjali Desai',
-        role: 'Principal, New Grace Academy',
+        name: 'Sheetal Hadake',
     },
     {
         text: 'Their inclusive hiring approach attracted brilliant developers to our project. The code quality and communication were consistently excellent throughout.',
-        name: 'Kavita Rao',
-        role: 'VP Engineering, FinTrack',
+        name: 'Rupesh Rondhale',
     },
 ];
 
@@ -100,20 +91,13 @@ function TestimonialsColumn({ className, testimonials: items, duration = 10 }) {
                                             size={40}
                                             className="transition-transform duration-300 ease-in-out group-hover:scale-105"
                                         />
-                                        <div className="flex flex-col">
-                                            <cite
-                                                className="font-semibold not-italic tracking-tight leading-5 text-sm"
-                                                style={{ color: 'var(--text)' }}
-                                            >
-                                                {item.name}
-                                            </cite>
-                                            <span
-                                                className="text-xs leading-5 tracking-tight mt-0.5"
-                                                style={{ color: 'var(--text-secondary)' }}
-                                            >
-                                                {item.role}
-                                            </span>
-                                        </div>
+                                        {/* Name only — sits on the avatar's centre line */}
+                                        <cite
+                                            className="font-semibold not-italic tracking-tight leading-tight text-base"
+                                            style={{ color: 'var(--text)' }}
+                                        >
+                                            {item.name}
+                                        </cite>
                                     </footer>
                                 </blockquote>
                             </motion.li>
@@ -136,7 +120,6 @@ export default function TestimonialsSection() {
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             >
                 <SectionHeading
-                    eyebrow="Testimonials"
                     title={
                         <>
                             What Our <span style={{ color: 'var(--primary)' }}>Clients</span> Say

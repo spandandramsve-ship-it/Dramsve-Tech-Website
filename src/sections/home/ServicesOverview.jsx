@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
 import SectionWrapper from '../../components/ui/SectionWrapper';
 import SectionHeading from '../../components/ui/SectionHeading';
+import OutlineIcon from '../../components/ui/OutlineIcon';
+import { toneFor } from '../../components/ui/iconTone';
 import {
     HiOutlineCodeBracket,
     HiOutlineGlobeAlt,
@@ -50,6 +52,19 @@ const services = [
     },
 ];
 
+// Hover treatment per icon tone, so the border and lift-shadow pick up the same
+// brand colour the card's outline icon already uses.
+const hoverTone = {
+    purple: {
+        border: 'var(--primary)',
+        shadow: '0 18px 38px -12px rgba(117,64,143,0.38), 0 4px 12px rgba(117,64,143,0.10)',
+    },
+    green: {
+        border: 'var(--accent)',
+        shadow: '0 18px 38px -12px rgba(79,122,0,0.34), 0 4px 12px rgba(79,122,0,0.10)',
+    },
+};
+
 const cardVariants = {
     hidden: { opacity: 0, y: 60, scale: 0.95 },
     visible: (i) => ({
@@ -76,7 +91,6 @@ export default function ServicesOverview() {
                     style={{ background: 'var(--primary-light)' }}
                 />
                 <SectionHeading
-                    eyebrow="What We Do"
                     title={
                         <>
                             Your Vision,{' '}
@@ -90,7 +104,11 @@ export default function ServicesOverview() {
 
             {/* Services Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                {services.map((service, index) => (
+                {services.map((service, index) => {
+                    const tone = toneFor(index);
+                    const hover = hoverTone[tone];
+
+                    return (
                     <motion.div
                         key={service.title}
                         custom={index}
@@ -99,7 +117,15 @@ export default function ServicesOverview() {
                         whileInView="visible"
                         viewport={{ once: true, margin: '-40px' }}
                         whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                        className="group relative rounded-2xl p-6 md:p-8 overflow-hidden transition-all duration-500"
+                        onMouseEnter={(e) => {
+                            e.currentTarget.style.borderColor = hover.border;
+                            e.currentTarget.style.boxShadow = hover.shadow;
+                        }}
+                        onMouseLeave={(e) => {
+                            e.currentTarget.style.borderColor = 'var(--border)';
+                            e.currentTarget.style.boxShadow = 'var(--shadow-card)';
+                        }}
+                        className="group relative rounded-2xl p-6 md:p-8 overflow-hidden transition-[border-color,box-shadow] duration-400"
                         style={{
                             backgroundColor: 'var(--bg-card)',
                             border: '1px solid var(--border)',
@@ -119,15 +145,13 @@ export default function ServicesOverview() {
                         />
 
                         {/* Icon */}
-                        <div
-                            className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl mb-6 transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg"
-                            style={{
-                                background: service.gradient,
-                                color: '#ffffff',
-                            }}
+                        <OutlineIcon
+                            tone={tone}
+                            size="3rem"
+                            className="mb-6 transition-transform duration-500 group-hover:scale-110"
                         >
                             {service.icon}
-                        </div>
+                        </OutlineIcon>
 
                         {/* Title */}
                         <h3
@@ -157,15 +181,10 @@ export default function ServicesOverview() {
                                 className="w-2 h-2 rounded-full"
                                 style={{ background: service.gradient }}
                             />
-                            <span
-                                className="text-xs font-medium uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                                style={{ color: 'var(--accent)' }}
-                            >
-                                Learn More
-                            </span>
                         </motion.div>
                     </motion.div>
-                ))}
+                    );
+                })}
             </div>
         </SectionWrapper>
     );

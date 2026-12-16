@@ -1,5 +1,7 @@
 import SectionWrapper from '../../components/ui/SectionWrapper';
 import SectionHeading from '../../components/ui/SectionHeading';
+import OutlineIcon from '../../components/ui/OutlineIcon';
+import { toneFor } from '../../components/ui/iconTone';
 import AnimatedCounter from '../../components/ui/AnimatedCounter';
 import { useTheme } from '../../context/ThemeContext';
 import { motion } from 'framer-motion';
@@ -163,15 +165,9 @@ export default function AboutSnapshot() {
                                     style={{ background: 'linear-gradient(135deg, var(--primary), var(--accent))' }}
                                 />
                                 {/* Icon */}
-                                <div
-                                    className="w-10 h-10 rounded-lg flex items-center justify-center text-lg mb-4 mx-auto"
-                                    style={{
-                                        background: `linear-gradient(135deg, var(--primary), var(--accent))`,
-                                        color: '#ffffff',
-                                    }}
-                                >
+                                <OutlineIcon tone={toneFor(index)} size="2.5rem" className="mb-4 mx-auto">
                                     {stat.icon}
-                                </div>
+                                </OutlineIcon>
                                 <AnimatedCounter
                                     end={stat.end}
                                     suffix={stat.suffix}

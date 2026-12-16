@@ -50,9 +50,9 @@ export default function Navbar() {
                     {/* Logo — allowed to shrink so it can never crowd out the menu button */}
                     <Link to="/" className="flex items-center z-10 min-w-0 shrink">
                         <img
-                            src="/images/dramsve-logo.png"
+                            src="/images/dramsve-logo-trim.png"
                             alt="DRAMSVE Software Solutions"
-                            className="h-9 sm:h-11 w-auto max-w-full object-contain"
+                            className="h-12 sm:h-14 w-auto max-w-full object-contain"
                         />
                     </Link>
 

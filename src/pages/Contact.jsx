@@ -9,7 +9,7 @@ import {
     HiOutlineEnvelope, HiOutlinePhone, HiOutlineMapPin,
     HiOutlinePaperAirplane,
 } from 'react-icons/hi2';
-import { FaLinkedinIn, FaTwitter, FaInstagram, FaGithub } from 'react-icons/fa';
+import { FaLinkedinIn, FaInstagram } from 'react-icons/fa';
 
 // ✅ PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
 const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzAsgpR9cyPuOr8El1U63JcfDS1H_tUiqgYhBL7o7NnRN9EIX9eHizmbaOgcNSlTVSW/exec';
@@ -71,7 +71,6 @@ export default function Contact() {
                 <div className="container-custom px-4 lg:px-8">
                     <SectionHeading
                         as="h1"
-                        eyebrow="Get In Touch"
                         title={
                             <>
                                 Let's <span style={{ color: 'var(--primary)' }}>Connect</span>
@@ -90,8 +89,8 @@ export default function Contact() {
                             <h3 className="text-xl font-bold mb-6" style={{ color: 'var(--text)' }}>Contact Information</h3>
                             <div className="space-y-5">
                                 <a href="mailto:contact@dramsve.com" className="flex items-center gap-4 group">
-                                    <div className="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300" style={{ backgroundColor: 'var(--bg-alt)', border: '1px solid var(--border)' }}>
-                                        <HiOutlineEnvelope className="text-xl" style={{ color: 'var(--accent)' }} />
+                                    <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                                        <HiOutlineEnvelope className="text-[2rem]" style={{ color: 'var(--primary)' }} />
                                     </div>
                                     <div>
                                         <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>Email</div>
@@ -99,8 +98,8 @@ export default function Contact() {
                                     </div>
                                 </a>
                                 <a href="tel:+919876543210" className="flex items-center gap-4 group">
-                                    <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--bg-alt)', border: '1px solid var(--border)' }}>
-                                        <HiOutlinePhone className="text-xl" style={{ color: 'var(--accent)' }} />
+                                    <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                                        <HiOutlinePhone className="text-[2rem]" style={{ color: 'var(--accent)' }} />
                                     </div>
                                     <div>
                                         <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>Phone</div>
@@ -108,12 +107,12 @@ export default function Contact() {
                                     </div>
                                 </a>
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--bg-alt)', border: '1px solid var(--border)' }}>
-                                        <HiOutlineMapPin className="text-xl" style={{ color: 'var(--accent)' }} />
+                                    <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                                        <HiOutlineMapPin className="text-[2rem]" style={{ color: 'var(--primary)' }} />
                                     </div>
                                     <div>
                                         <div className="text-sm" style={{ color: 'var(--text-secondary)' }}>Address</div>
-                                        <div className="font-medium" style={{ color: 'var(--text)' }}>India</div>
+                                        <div className="font-medium" style={{ color: 'var(--text)' }}>Nashik, Maharashtra, India</div>
                                     </div>
                                 </div>
                             </div>
@@ -124,10 +123,8 @@ export default function Contact() {
                             <h4 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: 'var(--text)' }}>Follow Us</h4>
                             <div className="flex gap-3">
                                 {[
-                                    { Icon: FaLinkedinIn, href: '#' },
-                                    { Icon: FaTwitter, href: '#' },
+                                    { Icon: FaLinkedinIn, href: 'https://www.linkedin.com/company/dramsve-software-solutions' },
                                     { Icon: FaInstagram, href: 'https://www.instagram.com/dramsve_software?igsh=MXBvYzJnNWFkcmF0dw==' },
-                                    { Icon: FaGithub, href: '#' },
                                 ].map((social, i) => (
                                     <motion.a key={i} href={social.href} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.1, y: -2 }} className="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300" style={{ backgroundColor: 'var(--bg-alt)', color: 'var(--text-secondary)', border: '1px solid var(--border)' }}>
                                         <social.Icon className="text-sm" />

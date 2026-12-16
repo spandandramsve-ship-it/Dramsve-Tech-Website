@@ -15,7 +15,7 @@ export default function Home() {
             <TechStackSection />
             <ServicesOverview />
             <CaseStudiesSection />
-            <AboutSnapshot />
+            {/* <AboutSnapshot /> */}
             {/* <InternshipBanner /> */}
             <TestimonialsSection />
             <FinalCTA />

@@ -43,8 +43,6 @@ export default function Blog() {
                 <div className="container-custom px-4 lg:px-8">
                     <SectionHeading
                         as="h1"
-                        eyebrow="Blog & Insights"
-                        tone="orange"
                         title={
                             <>
                                 Ideas & <span style={{ color: 'var(--primary)' }}>Insights</span>
