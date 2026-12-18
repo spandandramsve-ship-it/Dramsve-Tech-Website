@@ -90,6 +90,9 @@
        which is what sideways-scrolls the fixed navbar out of reach. */
     overflow-x: clip;
     max-width: 100%;
+    /* Keep the scrollbar's space reserved at all times, so locking the page
+       while the preloader is up costs no reflow when it is released. */
+    scrollbar-gutter: stable;
   }
 
   body {

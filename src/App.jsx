@@ -1,10 +1,12 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useCallback, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import Preloader from './components/Preloader';
+import RouteLoader from './components/RouteLoader';
 
 // Lazy-loaded pages
 const Home = lazy(() => import('./pages/Home'));
@@ -25,38 +27,27 @@ const Contact = lazy(() => import('./pages/Contact'));
 // const Careers = lazy(() => import('./pages/Careers'));
 // const Internship = lazy(() => import('./pages/Internship'));
 
-function LoadingFallback() {
-  return (
-    <div
-      className="min-h-screen flex items-center justify-center"
-      style={{ backgroundColor: 'var(--bg)' }}
-    >
-      <div className="flex flex-col items-center gap-4">
-        <div
-          className="w-10 h-10 rounded-full border-3 border-t-transparent animate-spin"
-          style={{ borderColor: 'var(--accent)', borderTopColor: 'transparent' }}
-        />
-        <span
-          className="text-sm font-medium"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          Loading...
-        </span>
-      </div>
-    </div>
-  );
-}
-
 export default function App() {
+  // Hidden until the boot preloader hands over — on every load and refresh.
+  const [revealed, setRevealed] = useState(false);
+  const reveal = useCallback(() => setRevealed(true), []);
+
   return (
     <HelmetProvider>
       <ThemeProvider>
+        <Preloader onReveal={reveal} />
         <Router>
           <ScrollToTop />
-          <div className="flex flex-col min-h-screen">
+          <div
+            className="flex flex-col min-h-screen"
+            style={{
+              opacity: revealed ? 1 : 0,
+              transition: 'opacity 0.6s ease',
+            }}
+          >
             <Navbar />
             <main className="flex-grow">
-              <Suspense fallback={<LoadingFallback />}>
+              <Suspense fallback={<RouteLoader />}>
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/about" element={<About />} />
